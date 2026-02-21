@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praja Melapor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistem Pengaduan Keluhan Praja</h1>
+        <p>Sampaikan laporan Anda dengan mudah dan cepat</p>
+        
+        <!-- Area Login/Logout -->
+        <div id="auth-area">
+            <button id="btnLogin" onclick="bukaModalLogin()">🔐 Login Admin</button>
+            <div id="user-info" style="display: none;">
+                <span>👤 Admin | </span>
+                <a href="#" onclick="logout()" style="color: #f39c12;">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 1. Formulir Laporan -->
+        <div class="form-section">
+            <h2>Buat Laporan Baru</h2>
+            <form id="laporForm">
+                <div class="form-group">
+                    <label for="nama">Nama Pelapor</label>
+                    <input type="text" id="nama" placeholder="Contoh: Ditra" required>
+                </div>
+                <div class="form-group">
+                    <label for="judul">Judul Laporan</label>
+                    <input type="text" id="judul" placeholder="Contoh: Air Kran Rusak" required>
+                </div>
+                <div class="form-group">
+                    <label for="isi">Isi Laporan</label>
+                    <textarea id="isi" placeholder="Saat tadi pagi saya ingin mandi seluruh kran di lantai 3 mati" required></textarea>
+                </div>
+                <button type="submit">Kirim Laporan</button>
+            </form>
+        </div>
+
+        <!-- 2. Tampilan Daftar Laporan -->
+        <div class="list-section">
+            <h2>Daftar Laporan Masuk <span id="jumlahLaporan">(0)</span></h2>
+            <div id="containerLaporan">
+                <p style="color: #777; font-style: italic;">Belum ada laporan masuk.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content" style="max-width: 350px;">
+            <span class="close-btn" onclick="tutupModalLogin()">&times;</span>
+            <h2>Login Admin</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn-login">Login</button>
+                <p style="font-size: 12px; color: #777; margin-top: 10px;">(Demo: user <b>admin</b>, pass <b>123</b>)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit Laporan -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="tutupModalEdit()">&times;</span>
+            <h2>Edit Laporan</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <div class="form-group">
+                    <label for="editNama">Nama Pelapor</label>
+                    <input type="text" id="editNama" required>
+                </div>
+                <div class="form-group">
+                    <label for="editJudul">Judul Laporan</label>
+                    <input type="text" id="editJudul" required>
+                </div>
+                <div class="form-group">
+                    <label for="editIsi">Isi Laporan</label>
+                    <textarea id="editIsi" required></textarea>
+                </div>
+                <button type="submit" class="btn-simpan">Simpan Perubahan</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
